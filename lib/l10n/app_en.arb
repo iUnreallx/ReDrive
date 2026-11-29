@@ -66,6 +66,14 @@
   "@rpm": {
     "description": "Gauge label for engine revolutions per minute"
   },
+  "coolantTemp": "Coolant",
+  "@coolantTemp": {
+    "description": "Gauge label for engine coolant temperature"
+  },
+  "voltage": "Voltage",
+  "@voltage": {
+    "description": "Gauge label for battery voltage measured by the adapter"
+  },
   "preparing": "Preparing connection...",
   "@preparing": {
     "description": "Connection status: before the connection starts"
