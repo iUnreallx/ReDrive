@@ -31,6 +31,8 @@
   "dtc": "故障码",
   "speed": "车速",
   "rpm": "转速",
+  "coolantTemp": "水温",
+  "voltage": "电压",
   "preparing": "准备连接...",
   "connectingEcu": "正在连接车辆 ECU...",
   "initializing": "正在初始化 ELM327...",
