@@ -115,6 +115,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rpm => 'RPM';
 
   @override
+  String get coolantTemp => 'Coolant';
+
+  @override
+  String get voltage => 'Voltage';
+
+  @override
   String get preparing => 'Preparing connection...';
 
   @override
