@@ -379,10 +379,7 @@ class BluetoothProvider extends ChangeNotifier {
     if (!_isConnected || _connection == null) return;
 
     try {
-      // Команда превращается в байты и отправляется в сокет.
-      // '\r' в конце — это стандарт ELM327 (как нажатие Enter),
-      // без него сканер просто будет ждать и ничего не ответит.
-      _connection!.output.add(Uint8List.fromList('$command\r'.codeUnits));
+      _connection!.output.add(Uint8List.fromList(command.codeUnits));
       developer.log("➡️ Отправлено: $command", name: 'reBlue');
     } catch (e) {
       developer.log("❌ Ошибка отправки команды: $e", name: 'reBlue');
