@@ -287,6 +287,18 @@ abstract class AppLocalizations {
   /// **'RPM'**
   String get rpm;
 
+  /// Gauge label for engine coolant temperature
+  ///
+  /// In en, this message translates to:
+  /// **'Coolant'**
+  String get coolantTemp;
+
+  /// Gauge label for battery voltage measured by the adapter
+  ///
+  /// In en, this message translates to:
+  /// **'Voltage'**
+  String get voltage;
+
   /// Connection status: before the connection starts
   ///
   /// In en, this message translates to:
