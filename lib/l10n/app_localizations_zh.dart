@@ -111,6 +111,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get rpm => '转速';
 
   @override
+  String get coolantTemp => '水温';
+
+  @override
+  String get voltage => '电压';
+
+  @override
   String get preparing => '准备连接...';
 
   @override
@@ -373,6 +379,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get rpm => '轉速';
+
+  @override
+  String get coolantTemp => '水溫';
+
+  @override
+  String get voltage => '電壓';
 
   @override
   String get preparing => '準備連線...';
