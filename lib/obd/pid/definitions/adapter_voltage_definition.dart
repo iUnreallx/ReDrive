@@ -8,4 +8,5 @@ final adapterVoltageDefinition = PidDefinition<double>(
   decoder: decodeAdapterVoltage,
   pid: null,
   source: PidSource.adapter,
+  interval: Duration(seconds: 5),
 );
