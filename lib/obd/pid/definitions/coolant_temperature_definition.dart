@@ -7,4 +7,5 @@ final coolantTemperatureDefinition = PidDefinition<int>(
   command: '0105',
   pid: 0x05,
   decoder: decodeCoolantTemperature,
+  interval: Duration(seconds: 5),
 );
