@@ -11,6 +11,7 @@ class PidDefinition<T> {
   final PidDecoder<T> decoder;
   final PidSource source;
   final int? pid;
+  final Duration? interval;
 
   const PidDefinition({
     required this.key,
@@ -18,5 +19,6 @@ class PidDefinition<T> {
     required this.decoder,
     this.source = PidSource.ecu,
     this.pid,
+    this.interval,
   });
 }

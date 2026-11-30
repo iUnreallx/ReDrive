@@ -117,6 +117,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get rpm => 'Обороты';
 
   @override
+  String get coolantTemp => 'Темп.';
+
+  @override
+  String get voltage => 'Напряж.';
+
+  @override
   String get preparing => 'Подготовка к подключению...';
 
   @override

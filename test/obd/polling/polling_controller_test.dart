@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:redrive/obd/elm/elm_client.dart';
 import 'package:redrive/obd/pid/pid_key.dart';
@@ -240,5 +242,105 @@ void main() {
     await errorExpectation;
     expect(connection.sentCommands, ['010D\r', '010D\r', '010D\r']);
     expect(controller.isPolling, isFalse);
+  });
+
+  group('poll intervals', () {
+    Future<void> waitForCommandCount(int count) async {
+      final deadline = DateTime.now().add(const Duration(seconds: 2));
+      while (connection.sentCommands.length < count) {
+        if (DateTime.now().isAfter(deadline)) {
+          fail(
+            'Expected $count commands, got ${connection.sentCommands.length}',
+          );
+        }
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+      }
+    }
+
+    test('sends a slow PID in the first round without waiting', () async {
+      final controller = PollingController(
+        elmClient: elmClient,
+        registry: registry,
+        supportedEcuKeys: {},
+      );
+      addTearDown(controller.dispose);
+
+      controller.setWatchlist(WatchSource.visibleScreen, {
+        PidKey.adapterVoltage,
+      });
+
+      controller.start();
+      await waitForCommandCount(1);
+
+      expect(connection.sentCommands, ['ATRV\r']);
+
+      controller.stop();
+    });
+
+    test('skips a slow PID inside its interval while fast PIDs keep '
+        'polling', () async {
+      final controller = PollingController(
+        elmClient: elmClient,
+        registry: registry,
+        supportedEcuKeys: {PidKey.vehicleSpeed},
+      );
+      addTearDown(controller.dispose);
+
+      controller.setWatchlist(WatchSource.visibleScreen, {
+        PidKey.vehicleSpeed,
+        PidKey.adapterVoltage,
+      });
+
+      controller.start();
+
+      await waitForCommandCount(1);
+      connection.emit('41 0D 2A\r>');
+      await waitForCommandCount(2);
+      connection.emit('12.6V\r>');
+
+      await waitForCommandCount(3);
+      connection.emit('41 0D 2B\r>');
+      await waitForCommandCount(4);
+      connection.emit('41 0D 2C\r>');
+      await waitForCommandCount(5);
+
+      expect(connection.sentCommands, [
+        '010D\r',
+        'ATRV\r',
+        '010D\r',
+        '010D\r',
+        '010D\r',
+      ]);
+      expect(controller.latestValues[PidKey.adapterVoltage], 12.6);
+      expect(controller.latestValues[PidKey.vehicleSpeed], 0x2C);
+
+      controller.stop();
+    });
+
+    test('waits between rounds when every PID is skipped', () async {
+      final controller = PollingController(
+        elmClient: elmClient,
+        registry: registry,
+        supportedEcuKeys: {},
+      );
+      addTearDown(controller.dispose);
+
+      controller.setWatchlist(WatchSource.visibleScreen, {
+        PidKey.adapterVoltage,
+      });
+
+      controller.start();
+      await waitForCommandCount(1);
+      connection.emit('12.6V\r>');
+
+      final ticked = Completer<void>();
+      Timer(const Duration(milliseconds: 50), ticked.complete);
+      await ticked.future.timeout(const Duration(seconds: 1));
+
+      expect(connection.sentCommands, ['ATRV\r']);
+      expect(controller.isPolling, isTrue);
+
+      controller.stop();
+    });
   });
 }

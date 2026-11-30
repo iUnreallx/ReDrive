@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import '../elm/elm_client.dart';
 import '../elm/elm_response.dart';
 import '../pid/pid_definition.dart';
@@ -17,6 +18,7 @@ class PollingController {
   final PidRegistry _registry;
   final Set<PidKey> _supportedEcuKeys;
 
+  final Map<PidKey, DateTime> _lastPolledAt = {};
   final Map<WatchSource, Set<PidKey>> _watchlists = {};
   final Map<PidKey, num> _latestValues = {};
 
@@ -83,15 +85,27 @@ class PollingController {
 
       if (keys.isEmpty) {
         await Future.delayed(const Duration(milliseconds: 100));
-
         continue;
       }
+
+      bool anySent = false;
 
       for (final key in keys) {
         if (!_isPolling) break;
 
         final definition = _registry.find(key);
         if (definition == null) continue;
+
+        final interval = definition.interval;
+        if (interval != null) {
+          final last = _lastPolledAt[key];
+          if (last != null && DateTime.now().difference(last) < interval) {
+            continue;
+          }
+          _lastPolledAt[key] = DateTime.now();
+        }
+
+        anySent = true;
 
         try {
           var response = await _elmClient.execute(definition.command);
@@ -141,6 +155,9 @@ class PollingController {
 
           return;
         }
+      }
+      if (!anySent) {
+        await Future.delayed(const Duration(milliseconds: 100));
       }
     }
   }

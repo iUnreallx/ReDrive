@@ -1,8 +1,6 @@
 import 'package:redrive/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:redrive/obd/pid/pid_key.dart';
-import 'package:redrive/obd/polling/polling_controller.dart';
 import 'package:redrive/obd/source/obd_source_state.dart';
 import 'package:redrive/widget/home_screen/car_display.dart';
 import 'package:redrive/widget/home_screen/connections_buttons.dart';
@@ -37,20 +35,6 @@ String _connectionMessage(BuildContext context, ObdSourceState state) {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  @override
-  void initState() {
-    super.initState();
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-
-      context.read<ObdProvider>().setWatchlist(WatchSource.visibleScreen, {
-        PidKey.vehicleSpeed,
-        PidKey.engineRpm,
-      });
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
