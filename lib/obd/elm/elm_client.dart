@@ -12,10 +12,15 @@ import 'dart:async';
 /// and returns normalized responses to higher level components.
 class ElmClient {
   final ObdConnection _connection;
+
   late final StreamSubscription<String> _subscription;
+
   Timer? _commandWatchdogTimer;
 
+  DateTime _lastIncomingAt = DateTime.now();
+
   String _receiveBuffer = "";
+
   bool _isDesynchronized = false;
   bool _isDisposed = false;
 
@@ -35,6 +40,8 @@ class ElmClient {
   }
 
   void _handleIncomingData(String chunk) {
+    _lastIncomingAt = DateTime.now();
+
     final current = _queue.currentElmCommand;
     if (current == null) return;
 
@@ -102,6 +109,27 @@ class ElmClient {
       if (command != _queue.currentElmCommand) return;
 
       _failExchange(error);
+    }
+  }
+
+  Future<void> waitForSilence({
+    required Duration quiet,
+    Duration max = const Duration(milliseconds: 1500),
+  }) async {
+    if (quiet == Duration.zero || max < quiet) return;
+
+    final started = DateTime.now();
+
+    while (!_isDisposed) {
+      final now = DateTime.now();
+      final quietFrom = _lastIncomingAt.isAfter(started)
+          ? _lastIncomingAt
+          : started;
+
+      if (now.difference(quietFrom) >= quiet) return;
+      if (now.difference(started) >= max) return;
+
+      await Future<void>.delayed(const Duration(milliseconds: 20));
     }
   }
 

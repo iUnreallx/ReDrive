@@ -222,7 +222,11 @@ class ObdProvider extends ChangeNotifier {
   Future<void> _startLiveSource() async {
     await _stopLive();
 
-    final source = LiveObdSource(connection: _connection!, registry: _registry);
+    final source = LiveObdSource(
+      connection: _connection!,
+      registry: _registry,
+      quietBeforeReset: const Duration(milliseconds: 200),
+    );
 
     for (final entry in _watchlists.entries) {
       source.setWatchlist(entry.key, entry.value);
