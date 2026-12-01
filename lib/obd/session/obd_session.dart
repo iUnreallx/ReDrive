@@ -12,12 +12,17 @@ enum ObdSessionState { disconnected, initializing, ready, error }
 /// returns supportedEcuPids to registry.
 class ObdSession {
   final ElmClient _elmClient;
+  final Duration _quietBeforeReset;
 
   ObdSessionState _state = ObdSessionState.disconnected;
   Object? _lastError;
   int? _protocolNumber;
 
-  ObdSession({required ElmClient elmClient}) : _elmClient = elmClient;
+  ObdSession({
+    required ElmClient elmClient,
+    Duration quietBeforeReset = Duration.zero,
+  }) : _elmClient = elmClient,
+       _quietBeforeReset = quietBeforeReset;
 
   ObdSessionState get state => _state;
   Object? get lastError => _lastError;
@@ -29,6 +34,9 @@ class ObdSession {
     _protocolNumber = null;
 
     try {
+      if (_quietBeforeReset > Duration.zero) {
+        await _elmClient.waitForSilence(quiet: _quietBeforeReset);
+      }
       await _executeAndExpect('ATZ', ElmResponseType.adapterInfo);
       await _executeAndExpect('ATE0', ElmResponseType.ok);
       await _executeAndExpect('ATL0', ElmResponseType.ok);
