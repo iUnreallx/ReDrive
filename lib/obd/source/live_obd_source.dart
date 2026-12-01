@@ -17,6 +17,7 @@ import 'obd_source_state.dart';
 class LiveObdSource {
   final ObdConnection _connection;
   final PidRegistry _registry;
+  final Duration _quietBeforeReset;
 
   DiagnosticsService? _diagnosticsService;
   ElmClient? _elmClient;
@@ -39,8 +40,10 @@ class LiveObdSource {
   LiveObdSource({
     required ObdConnection connection,
     required PidRegistry registry,
+    Duration quietBeforeReset = Duration.zero,
   }) : _connection = connection,
-       _registry = registry;
+       _registry = registry,
+       _quietBeforeReset = quietBeforeReset;
 
   ObdSourceState get state => _state;
   ObdSession? get session => _session;
@@ -122,7 +125,10 @@ class LiveObdSource {
     final client = ElmClient(connection: _connection);
     _elmClient = client;
 
-    final session = ObdSession(elmClient: client);
+    final session = ObdSession(
+      elmClient: client,
+      quietBeforeReset: _quietBeforeReset,
+    );
     _session = session;
 
     final rawSupportedPids = await session.initialize();
