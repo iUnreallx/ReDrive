@@ -236,4 +236,91 @@ void main() {
 
     await client.dispose();
   });
+
+  group('waitForSilence', () {
+    late FakeObdConnection fakeConnection;
+    late ElmClient client;
+
+    setUp(() {
+      fakeConnection = FakeObdConnection();
+      client = ElmClient(connection: fakeConnection);
+    });
+
+    tearDown(() async {
+      await client.dispose();
+      await fakeConnection.dispose();
+    });
+
+    test('returns after the quiet period when the adapter is silent', () async {
+      final stopwatch = Stopwatch()..start();
+
+      await client.waitForSilence(quiet: const Duration(milliseconds: 100));
+
+      expect(stopwatch.elapsedMilliseconds, greaterThanOrEqualTo(100));
+      expect(stopwatch.elapsedMilliseconds, lessThan(400));
+    });
+
+    test('returns at once when the quiet period is zero', () async {
+      final stopwatch = Stopwatch()..start();
+
+      await client.waitForSilence(quiet: Duration.zero);
+
+      expect(stopwatch.elapsedMilliseconds, lessThan(50));
+    });
+
+    test('drops a late reply so the next command gets its own reply', () async {
+      final stopwatch = Stopwatch()..start();
+
+      final waiting = client.waitForSilence(
+        quiet: const Duration(milliseconds: 100),
+      );
+
+      await Future<void>.delayed(const Duration(milliseconds: 30));
+      fakeConnection.emit('41 0C 1A F8\r\r>');
+
+      await waiting;
+
+      expect(stopwatch.elapsedMilliseconds, greaterThanOrEqualTo(130));
+
+      final future = client.execute('ATZ');
+      fakeConnection.emit('ELM327 v1.5\r\r>');
+      final response = await future;
+
+      expect(response.type, ElmResponseType.adapterInfo);
+      expect(fakeConnection.sentCommands, ['ATZ\r']);
+    });
+
+    test('gives up after max when the adapter keeps talking', () async {
+      final chatter = Timer.periodic(
+        const Duration(milliseconds: 30),
+        (_) => fakeConnection.emit('SEARCHING...\r'),
+      );
+      addTearDown(chatter.cancel);
+
+      final stopwatch = Stopwatch()..start();
+
+      await client.waitForSilence(
+        quiet: const Duration(milliseconds: 100),
+        max: const Duration(milliseconds: 300),
+      );
+
+      expect(stopwatch.elapsedMilliseconds, greaterThanOrEqualTo(300));
+      expect(stopwatch.elapsedMilliseconds, lessThan(600));
+    });
+
+    test('stops waiting when the client is disposed', () async {
+      final stopwatch = Stopwatch()..start();
+
+      final waiting = client.waitForSilence(
+        quiet: const Duration(seconds: 1),
+        max: const Duration(seconds: 5),
+      );
+
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      await client.dispose();
+      await waiting;
+
+      expect(stopwatch.elapsedMilliseconds, lessThan(500));
+    });
+  });
 }
