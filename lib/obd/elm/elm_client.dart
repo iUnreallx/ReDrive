@@ -1,3 +1,4 @@
+import 'package:redrive/core/logging/log.dart';
 import 'package:redrive/obd/elm/elm_command.dart';
 import 'package:redrive/obd/elm/elm_command_queue.dart';
 
@@ -18,6 +19,7 @@ class ElmClient {
   Timer? _commandWatchdogTimer;
 
   DateTime _lastIncomingAt = DateTime.now();
+  DateTime _commandStartedAt = DateTime.now();
 
   String _receiveBuffer = "";
 
@@ -43,13 +45,24 @@ class ElmClient {
     _lastIncomingAt = DateTime.now();
 
     final current = _queue.currentElmCommand;
-    if (current == null) return;
+    if (current == null) {
+      Log.w(LogTag.elm, () => 'DROP ${Log.escapeControl(chunk)}');
+      return;
+    }
+
+    Log.d(LogTag.elm, () => 'RX ${Log.escapeControl(chunk)}');
 
     _receiveBuffer += chunk;
 
     if (!_receiveBuffer.contains(">")) return;
 
     ElmResponse response = _parser.parse(_receiveBuffer);
+
+    Log.d(LogTag.elm, () {
+      final ms = DateTime.now().difference(_commandStartedAt).inMilliseconds;
+      final searching = response.wasSearching ? ' searching' : '';
+      return 'DONE ${current.command} -> ${response.type.name}$searching ${ms}ms';
+    });
 
     _commandWatchdogTimer?.cancel();
     current.completer.complete(response);
@@ -85,11 +98,20 @@ class ElmClient {
 
   void _startCommand(ElmCommand command) {
     _receiveBuffer = "";
+    _commandStartedAt = DateTime.now();
 
     _commandWatchdogTimer?.cancel();
 
     _commandWatchdogTimer = Timer(command.timeout, () {
       if (command != _queue.currentElmCommand) return;
+
+      Log.e(
+        LogTag.elm,
+        () =>
+            'TIMEOUT ${command.command} after '
+            '${command.timeout.inMilliseconds}ms, '
+            'buffer: ${Log.escapeControl(_receiveBuffer)}',
+      );
 
       final error = TimeoutException(
         'ELM command ${command.command} timed out',
@@ -103,9 +125,13 @@ class ElmClient {
   }
 
   Future<void> _sendCommand(ElmCommand command) async {
+    final payload = '${command.command}\r';
+    Log.d(LogTag.elm, () => 'TX ${Log.escapeControl(payload)}');
+
     try {
-      await _connection.send('${command.command}\r');
+      await _connection.send(payload);
     } catch (error) {
+      Log.e(LogTag.elm, () => 'SEND FAILED ${command.command}: $error');
       if (command != _queue.currentElmCommand) return;
 
       _failExchange(error);
@@ -126,14 +152,30 @@ class ElmClient {
           ? _lastIncomingAt
           : started;
 
-      if (now.difference(quietFrom) >= quiet) return;
-      if (now.difference(started) >= max) return;
+      if (now.difference(quietFrom) >= quiet) {
+        Log.d(
+          LogTag.elm,
+          () => 'SILENCE after ${now.difference(started).inMilliseconds}ms',
+        );
+        return;
+      }
+      if (now.difference(started) >= max) {
+        Log.w(
+          LogTag.elm,
+          () => 'NO SILENCE within ${max.inMilliseconds}ms, resetting anyway',
+        );
+        return;
+      }
 
       await Future<void>.delayed(const Duration(milliseconds: 20));
     }
   }
 
   void _failExchange(Object error) {
+    if (!_isDisposed) {
+      final current = _queue.currentElmCommand?.command;
+      Log.w(LogTag.elm, () => 'DESYNC on $current: $error');
+    }
     _commandWatchdogTimer?.cancel();
     _isDesynchronized = true;
     _receiveBuffer = "";
