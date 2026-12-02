@@ -2,7 +2,16 @@ import 'dart:collection';
 
 import 'package:flutter/foundation.dart';
 
-enum LogTag { elm, session, source, polling, bluetooth, wifi, provider }
+enum LogTag {
+  elm,
+  session,
+  source,
+  polling,
+  diagnostics,
+  bluetooth,
+  wifi,
+  provider,
+}
 
 enum LogLevel { debug, info, warn, error, off }
 
