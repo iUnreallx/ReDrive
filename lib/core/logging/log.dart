@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:collection';
 
 import 'package:flutter/foundation.dart';
@@ -22,8 +23,16 @@ class Log {
   static LogLevel listLevel = LogLevel.debug;
   static LogLevel consoleLevel = kReleaseMode ? LogLevel.off : LogLevel.debug;
 
+  static void Function(String line)? onLine;
+
   static final ListQueue<String> _lines = ListQueue<String>();
   static List<String> get lines => List.unmodifiable(_lines);
+
+  static final StreamController<String> _stream =
+      StreamController<String>.broadcast();
+
+  /// New lines as they are written. Lines nobody listens to are dropped.
+  static Stream<String> get stream => _stream.stream;
 
   static void clear() => _lines.clear();
 
@@ -49,6 +58,8 @@ class Log {
 
     if (toList) {
       _lines.addLast(line);
+      onLine?.call(line);
+      if (_stream.hasListener) _stream.add(line);
       while (_lines.length > capacity) {
         _lines.removeFirst();
       }
