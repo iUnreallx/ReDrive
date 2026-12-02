@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../../core/logging/log.dart';
 import '../connection/obd_connection.dart';
 import '../elm/elm_client.dart';
 import '../pid/pid_key.dart';
@@ -70,6 +71,8 @@ class LiveObdSource {
 
   void _setState(ObdSourceState newState) {
     if (_state == newState) return;
+    final oldState = _state;
+    Log.i(LogTag.source, () => 'STATE ${oldState.name} -> ${newState.name}');
     _state = newState;
     if (!_stateController.isClosed) {
       _stateController.add(newState);
@@ -171,6 +174,11 @@ class LiveObdSource {
     var lastError = error;
     var lastStackTrace = stackTrace;
 
+    Log.w(
+      LogTag.source,
+      () => 'RECOVER because: $error (attempts used: $_recoveryAttempts)',
+    );
+
     _setState(ObdSourceState.recovering);
 
     while (_recoveryAttempts < 2) {
@@ -180,6 +188,7 @@ class LiveObdSource {
       if (_stopRequested) return;
 
       _recoveryAttempts++;
+      Log.i(LogTag.source, () => 'RECOVER attempt $_recoveryAttempts');
       try {
         await _startSession();
         if (_stopRequested) return;
@@ -192,8 +201,14 @@ class LiveObdSource {
 
         lastError = newError;
         lastStackTrace = newStackTrace;
+        Log.w(
+          LogTag.source,
+          () => 'RECOVER attempt $_recoveryAttempts failed: $newError',
+        );
       }
     }
+
+    Log.e(LogTag.source, () => 'RECOVER gave up: $lastError');
 
     await _cleanupActiveComponents();
     if (_stopRequested) return;
