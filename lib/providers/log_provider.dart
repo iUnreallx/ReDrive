@@ -63,8 +63,6 @@ class LogProvider extends ChangeNotifier {
 
   static const int clipboardLines = 3000;
 
-  /// The last [count] lines: from the file (includes earlier launches),
-  /// or from memory when the file is not available.
   Future<List<String>> readTail(int count) async {
     final List<String> lines;
     if (LogFile.path == null) {
