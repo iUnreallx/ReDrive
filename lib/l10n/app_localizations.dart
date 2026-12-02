@@ -586,6 +586,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Connection lost. Please connect again'**
   String get connectionLost;
+
+  /// Settings section with the app log
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnostic log'**
+  String get logTitle;
+
+  /// No description provided for @logSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Adapter commands, replies and errors'**
+  String get logSubtitle;
+
+  /// No description provided for @logRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Record log'**
+  String get logRecord;
+
+  /// No description provided for @logRecordOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording is off, new events are not saved'**
+  String get logRecordOff;
+
+  /// No description provided for @logKeepLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep last'**
+  String get logKeepLast;
+
+  /// No description provided for @logLineCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} line saved} other{{n} lines saved}}'**
+  String logLineCount(int n);
+
+  /// No description provided for @logCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get logCopy;
+
+  /// No description provided for @logCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get logCopied;
+
+  /// No description provided for @logShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get logShare;
+
+  /// No description provided for @logClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get logClear;
+
+  /// No description provided for @logCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Cleared'**
+  String get logCleared;
+
+  /// No description provided for @logCopyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy takes the last {n} lines. Share sends the whole file.'**
+  String logCopyHint(int n);
+
+  /// No description provided for @logClearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the log?'**
+  String get logClearTitle;
+
+  /// No description provided for @logClearMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'All saved lines will be deleted.'**
+  String get logClearMessage;
 }
 
 class _AppLocalizationsDelegate

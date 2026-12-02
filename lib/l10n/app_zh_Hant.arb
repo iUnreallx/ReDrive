@@ -80,5 +80,19 @@
   "bannerRestoring": "正在恢復連線",
   "bannerReconnecting": "正在重新連線",
   "reconnectWait": "正在重新連線，請稍候",
-  "connectionLost": "連線已中斷，請重新連線"
+  "connectionLost": "連線已中斷，請重新連線",
+  "logTitle": "診斷日誌",
+  "logSubtitle": "轉接器命令、回應和錯誤",
+  "logRecord": "記錄日誌",
+  "logRecordOff": "記錄已關閉，新事件不會儲存",
+  "logKeepLast": "保留最近",
+  "logLineCount": "{n, plural, other{已儲存 {n} 行}}",
+  "logCopy": "複製",
+  "logCopied": "已複製",
+  "logShare": "分享",
+  "logClear": "清除",
+  "logCleared": "已清除",
+  "logCopyHint": "複製最近 {n} 行。分享會傳送完整檔案。",
+  "logClearTitle": "清除日誌？",
+  "logClearMessage": "所有已儲存的行都將被刪除。"
 }

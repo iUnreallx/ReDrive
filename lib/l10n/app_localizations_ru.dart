@@ -285,4 +285,58 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get connectionLost => 'Связь потеряна. Подключитесь снова';
+
+  @override
+  String get logTitle => 'Журнал диагностики';
+
+  @override
+  String get logSubtitle => 'Команды адаптера, ответы и ошибки';
+
+  @override
+  String get logRecord => 'Записывать журнал';
+
+  @override
+  String get logRecordOff => 'Запись выключена, новые события не сохраняются';
+
+  @override
+  String get logKeepLast => 'Хранить последние';
+
+  @override
+  String logLineCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Сохранено $n строки',
+      many: 'Сохранено $n строк',
+      few: 'Сохранено $n строки',
+      one: 'Сохранена $n строка',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get logCopy => 'Копировать';
+
+  @override
+  String get logCopied => 'Скопировано';
+
+  @override
+  String get logShare => 'Поделиться';
+
+  @override
+  String get logClear => 'Очистить';
+
+  @override
+  String get logCleared => 'Очищено';
+
+  @override
+  String logCopyHint(int n) {
+    return 'Копируются последние $n строк. «Поделиться» отправляет весь файл.';
+  }
+
+  @override
+  String get logClearTitle => 'Очистить журнал?';
+
+  @override
+  String get logClearMessage => 'Все сохранённые строки будут удалены.';
 }

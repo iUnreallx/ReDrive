@@ -272,6 +272,57 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get connectionLost => '连接已断开，请重新连接';
+
+  @override
+  String get logTitle => '诊断日志';
+
+  @override
+  String get logSubtitle => '适配器命令、响应和错误';
+
+  @override
+  String get logRecord => '记录日志';
+
+  @override
+  String get logRecordOff => '记录已关闭，新事件不会保存';
+
+  @override
+  String get logKeepLast => '保留最近';
+
+  @override
+  String logLineCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '已保存 $n 行',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get logCopy => '复制';
+
+  @override
+  String get logCopied => '已复制';
+
+  @override
+  String get logShare => '分享';
+
+  @override
+  String get logClear => '清除';
+
+  @override
+  String get logCleared => '已清除';
+
+  @override
+  String logCopyHint(int n) {
+    return '复制最近 $n 行。分享会发送完整文件。';
+  }
+
+  @override
+  String get logClearTitle => '清除日志？';
+
+  @override
+  String get logClearMessage => '所有已保存的行都将被删除。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -542,4 +593,55 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get connectionLost => '連線已中斷，請重新連線';
+
+  @override
+  String get logTitle => '診斷日誌';
+
+  @override
+  String get logSubtitle => '轉接器命令、回應和錯誤';
+
+  @override
+  String get logRecord => '記錄日誌';
+
+  @override
+  String get logRecordOff => '記錄已關閉，新事件不會儲存';
+
+  @override
+  String get logKeepLast => '保留最近';
+
+  @override
+  String logLineCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '已儲存 $n 行',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get logCopy => '複製';
+
+  @override
+  String get logCopied => '已複製';
+
+  @override
+  String get logShare => '分享';
+
+  @override
+  String get logClear => '清除';
+
+  @override
+  String get logCleared => '已清除';
+
+  @override
+  String logCopyHint(int n) {
+    return '複製最近 $n 行。分享會傳送完整檔案。';
+  }
+
+  @override
+  String get logClearTitle => '清除日誌？';
+
+  @override
+  String get logClearMessage => '所有已儲存的行都將被刪除。';
 }

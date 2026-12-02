@@ -281,4 +281,56 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get connectionLost => 'Connection lost. Please connect again';
+
+  @override
+  String get logTitle => 'Diagnostic log';
+
+  @override
+  String get logSubtitle => 'Adapter commands, replies and errors';
+
+  @override
+  String get logRecord => 'Record log';
+
+  @override
+  String get logRecordOff => 'Recording is off, new events are not saved';
+
+  @override
+  String get logKeepLast => 'Keep last';
+
+  @override
+  String logLineCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n lines saved',
+      one: '$n line saved',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get logCopy => 'Copy';
+
+  @override
+  String get logCopied => 'Copied';
+
+  @override
+  String get logShare => 'Share';
+
+  @override
+  String get logClear => 'Clear';
+
+  @override
+  String get logCleared => 'Cleared';
+
+  @override
+  String logCopyHint(int n) {
+    return 'Copy takes the last $n lines. Share sends the whole file.';
+  }
+
+  @override
+  String get logClearTitle => 'Clear the log?';
+
+  @override
+  String get logClearMessage => 'All saved lines will be deleted.';
 }
