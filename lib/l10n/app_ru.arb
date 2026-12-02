@@ -100,7 +100,8 @@
   "logShare": "Поделиться",
   "logClear": "Очистить",
   "logCleared": "Очищено",
-  "logCopyHint": "Копируются последние {n} строк. «Поделиться» отправляет весь файл.",
+  "settingsDiagnostics": "Диагностика",
+  "logLinesOption": "{n} строк",
   "logClearTitle": "Очистить журнал?",
   "logClearMessage": "Все сохранённые строки будут удалены."
 }

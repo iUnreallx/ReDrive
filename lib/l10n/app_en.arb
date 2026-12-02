@@ -318,11 +318,13 @@
   "logShare": "Share",
   "logClear": "Clear",
   "logCleared": "Cleared",
-  "logCopyHint": "Copy takes the last {n} lines. Share sends the whole file.",
-  "@logCopyHint": {
+  "settingsDiagnostics": "Diagnostics",
+  "logLinesOption": "{n} lines",
+  "@logLinesOption": {
     "placeholders": {
       "n": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },

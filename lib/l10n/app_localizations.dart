@@ -701,11 +701,17 @@ abstract class AppLocalizations {
   /// **'Cleared'**
   String get logCleared;
 
-  /// No description provided for @logCopyHint.
+  /// No description provided for @settingsDiagnostics.
   ///
   /// In en, this message translates to:
-  /// **'Copy takes the last {n} lines. Share sends the whole file.'**
-  String logCopyHint(int n);
+  /// **'Diagnostics'**
+  String get settingsDiagnostics;
+
+  /// No description provided for @logLinesOption.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} lines'**
+  String logLinesOption(int n);
 
   /// No description provided for @logClearTitle.
   ///

@@ -348,8 +348,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logCleared => 'Cleared';
 
   @override
-  String logCopyHint(int n) {
-    return 'Copy takes the last $n lines. Share sends the whole file.';
+  String get settingsDiagnostics => 'Diagnostics';
+
+  @override
+  String logLinesOption(int n) {
+    final intl.NumberFormat nNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String nString = nNumberFormat.format(n);
+
+    return '$nString lines';
   }
 
   @override

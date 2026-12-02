@@ -100,7 +100,8 @@
   "logShare": "分享",
   "logClear": "清除",
   "logCleared": "已清除",
-  "logCopyHint": "複製最近 {n} 行。分享會傳送完整檔案。",
+  "settingsDiagnostics": "診斷",
+  "logLinesOption": "{n} 行",
   "logClearTitle": "清除日誌？",
   "logClearMessage": "所有已儲存的行都將被刪除。"
 }

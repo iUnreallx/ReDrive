@@ -354,8 +354,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get logCleared => 'Очищено';
 
   @override
-  String logCopyHint(int n) {
-    return 'Копируются последние $n строк. «Поделиться» отправляет весь файл.';
+  String get settingsDiagnostics => 'Диагностика';
+
+  @override
+  String logLinesOption(int n) {
+    final intl.NumberFormat nNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String nString = nNumberFormat.format(n);
+
+    return '$nString строк';
   }
 
   @override

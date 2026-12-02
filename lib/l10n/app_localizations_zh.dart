@@ -338,8 +338,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get logCleared => '已清除';
 
   @override
-  String logCopyHint(int n) {
-    return '复制最近 $n 行。分享会发送完整文件。';
+  String get settingsDiagnostics => '诊断';
+
+  @override
+  String logLinesOption(int n) {
+    final intl.NumberFormat nNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String nString = nNumberFormat.format(n);
+
+    return '$nString 行';
   }
 
   @override
@@ -683,8 +691,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get logCleared => '已清除';
 
   @override
-  String logCopyHint(int n) {
-    return '複製最近 $n 行。分享會傳送完整檔案。';
+  String get settingsDiagnostics => '診斷';
+
+  @override
+  String logLinesOption(int n) {
+    final intl.NumberFormat nNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String nString = nNumberFormat.format(n);
+
+    return '$nString 行';
   }
 
   @override
