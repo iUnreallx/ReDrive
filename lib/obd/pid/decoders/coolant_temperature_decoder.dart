@@ -2,9 +2,7 @@ import '../../elm/elm_response.dart';
 
 int decodeCoolantTemperature(ElmResponse response) {
   if (response.type != ElmResponseType.data || response.lines.isEmpty) {
-    throw const FormatException(
-      'Coolant response does not contain OBD data',
-    );
+    throw const FormatException('Coolant response does not contain OBD data');
   }
 
   final bytes = response.lines.first.toUpperCase().split(RegExp(r'\s+'));
