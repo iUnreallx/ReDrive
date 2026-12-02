@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../../core/logging/log.dart';
 import '../elm/elm_client.dart';
 import '../elm/elm_response.dart';
 import '../pid/pid_definition.dart';
@@ -120,6 +121,10 @@ class PollingController {
           };
 
           if (retryableTypes.contains(response.type)) {
+            Log.w(
+              LogTag.polling,
+              () => 'RETRY ${definition.command} after ${response.type.name}',
+            );
             await Future<void>.delayed(const Duration(milliseconds: 100));
             if (!_isPolling) return;
 
@@ -140,6 +145,7 @@ class PollingController {
           final value = definition.decoder(response);
 
           _latestValues[key] = value;
+          Log.d(LogTag.polling, () => 'VALUE ${key.name} = $value');
 
           if (!_updatesController.isClosed) {
             _updatesController.add((key: key, value: value));
@@ -147,6 +153,10 @@ class PollingController {
         } catch (error, stackTrace) {
           if (!_isPolling) return;
 
+          Log.e(
+            LogTag.polling,
+            () => 'STOP polling on ${definition.command}: $error',
+          );
           _isPolling = false;
 
           if (!_updatesController.isClosed) {
