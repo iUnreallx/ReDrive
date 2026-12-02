@@ -297,14 +297,22 @@
   "logRecord": "Record log",
   "logRecordOff": "Recording is off, new events are not saved",
   "logKeepLast": "Keep last",
-  "logLineCount": "{n, plural, one{{n} line saved} other{{n} lines saved}}",
-  "@logLineCount": {
+  "logOpen": "Open log",
+  "logScreenTitle": "Log",
+  "logPause": "Pause",
+  "logResume": "Resume",
+  "logPaused": "Paused",
+  "logToBottom": "To latest",
+  "logNewLines": "{n, plural, one{{n} new line} other{{n} new lines}}",
+  "@logNewLines": {
     "placeholders": {
       "n": {
         "type": "int"
       }
     }
   },
+  "logOnlyProblems": "Problems only",
+  "logEmpty": "No log lines yet",
   "logCopy": "Copy",
   "logCopied": "Copied",
   "logShare": "Share",

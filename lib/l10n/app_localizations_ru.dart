@@ -302,17 +302,41 @@ class AppLocalizationsRu extends AppLocalizations {
   String get logKeepLast => 'Хранить последние';
 
   @override
-  String logLineCount(int n) {
+  String get logOpen => 'Открыть журнал';
+
+  @override
+  String get logScreenTitle => 'Журнал';
+
+  @override
+  String get logPause => 'Пауза';
+
+  @override
+  String get logResume => 'Продолжить';
+
+  @override
+  String get logPaused => 'Пауза';
+
+  @override
+  String get logToBottom => 'К последним';
+
+  @override
+  String logNewLines(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: 'Сохранено $n строки',
-      many: 'Сохранено $n строк',
-      few: 'Сохранено $n строки',
-      one: 'Сохранена $n строка',
+      other: '$n новой строки',
+      many: '$n новых строк',
+      few: '$n новые строки',
+      one: '$n новая строка',
     );
     return '$_temp0';
   }
+
+  @override
+  String get logOnlyProblems => 'Только проблемы';
+
+  @override
+  String get logEmpty => 'В журнале пока пусто';
 
   @override
   String get logCopy => 'Копировать';

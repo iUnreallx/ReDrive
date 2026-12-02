@@ -289,14 +289,38 @@ class AppLocalizationsZh extends AppLocalizations {
   String get logKeepLast => '保留最近';
 
   @override
-  String logLineCount(int n) {
+  String get logOpen => '打开日志';
+
+  @override
+  String get logScreenTitle => '日志';
+
+  @override
+  String get logPause => '暂停';
+
+  @override
+  String get logResume => '继续';
+
+  @override
+  String get logPaused => '已暂停';
+
+  @override
+  String get logToBottom => '回到最新';
+
+  @override
+  String logNewLines(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '已保存 $n 行',
+      other: '$n 条新记录',
     );
     return '$_temp0';
   }
+
+  @override
+  String get logOnlyProblems => '仅显示问题';
+
+  @override
+  String get logEmpty => '日志暂无内容';
 
   @override
   String get logCopy => '复制';
@@ -610,14 +634,38 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get logKeepLast => '保留最近';
 
   @override
-  String logLineCount(int n) {
+  String get logOpen => '開啟日誌';
+
+  @override
+  String get logScreenTitle => '日誌';
+
+  @override
+  String get logPause => '暫停';
+
+  @override
+  String get logResume => '繼續';
+
+  @override
+  String get logPaused => '已暫停';
+
+  @override
+  String get logToBottom => '回到最新';
+
+  @override
+  String logNewLines(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '已儲存 $n 行',
+      other: '$n 條新記錄',
     );
     return '$_temp0';
   }
+
+  @override
+  String get logOnlyProblems => '僅顯示問題';
+
+  @override
+  String get logEmpty => '日誌尚無內容';
 
   @override
   String get logCopy => '複製';

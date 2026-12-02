@@ -298,15 +298,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logKeepLast => 'Keep last';
 
   @override
-  String logLineCount(int n) {
+  String get logOpen => 'Open log';
+
+  @override
+  String get logScreenTitle => 'Log';
+
+  @override
+  String get logPause => 'Pause';
+
+  @override
+  String get logResume => 'Resume';
+
+  @override
+  String get logPaused => 'Paused';
+
+  @override
+  String get logToBottom => 'To latest';
+
+  @override
+  String logNewLines(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n lines saved',
-      one: '$n line saved',
+      other: '$n new lines',
+      one: '$n new line',
     );
     return '$_temp0';
   }
+
+  @override
+  String get logOnlyProblems => 'Problems only';
+
+  @override
+  String get logEmpty => 'No log lines yet';
 
   @override
   String get logCopy => 'Copy';

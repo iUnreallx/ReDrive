@@ -617,11 +617,59 @@ abstract class AppLocalizations {
   /// **'Keep last'**
   String get logKeepLast;
 
-  /// No description provided for @logLineCount.
+  /// No description provided for @logOpen.
   ///
   /// In en, this message translates to:
-  /// **'{n, plural, one{{n} line saved} other{{n} lines saved}}'**
-  String logLineCount(int n);
+  /// **'Open log'**
+  String get logOpen;
+
+  /// No description provided for @logScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log'**
+  String get logScreenTitle;
+
+  /// No description provided for @logPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get logPause;
+
+  /// No description provided for @logResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get logResume;
+
+  /// No description provided for @logPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get logPaused;
+
+  /// No description provided for @logToBottom.
+  ///
+  /// In en, this message translates to:
+  /// **'To latest'**
+  String get logToBottom;
+
+  /// No description provided for @logNewLines.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} new line} other{{n} new lines}}'**
+  String logNewLines(int n);
+
+  /// No description provided for @logOnlyProblems.
+  ///
+  /// In en, this message translates to:
+  /// **'Problems only'**
+  String get logOnlyProblems;
+
+  /// No description provided for @logEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No log lines yet'**
+  String get logEmpty;
 
   /// No description provided for @logCopy.
   ///
