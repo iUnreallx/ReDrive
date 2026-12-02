@@ -31,7 +31,6 @@ class Log {
   static final StreamController<String> _stream =
       StreamController<String>.broadcast();
 
-  /// New lines as they are written. Lines nobody listens to are dropped.
   static Stream<String> get stream => _stream.stream;
 
   static void clear() => _lines.clear();
