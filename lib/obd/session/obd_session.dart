@@ -1,3 +1,4 @@
+import 'package:redrive/core/logging/log.dart';
 import 'package:redrive/obd/elm/elm_response.dart';
 import 'package:redrive/obd/pid/decoders/supported_pids_decoder.dart';
 
@@ -33,6 +34,8 @@ class ObdSession {
     _lastError = null;
     _protocolNumber = null;
 
+    Log.i(LogTag.session, () => 'INIT start');
+
     try {
       if (_quietBeforeReset > Duration.zero) {
         await _elmClient.waitForSilence(quiet: _quietBeforeReset);
@@ -53,8 +56,16 @@ class ObdSession {
       final supportedPids = decodeSupportedPids(supportedPidsResponse);
 
       _state = ObdSessionState.ready;
+      Log.i(
+        LogTag.session,
+        () =>
+            'INIT ready, protocol: $_protocolNumber '
+            '(ATDPN ${protocolNum.lines}), '
+            'supported PIDs: ${supportedPids.length}',
+      );
       return supportedPids;
     } catch (e) {
+      Log.e(LogTag.session, () => 'INIT failed: $e');
       _lastError = e;
       _state = ObdSessionState.error;
       rethrow;
