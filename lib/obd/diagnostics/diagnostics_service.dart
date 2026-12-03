@@ -33,7 +33,8 @@ class DiagnosticsService {
 
   Future<List<String>> readStoredCodes() async {
     final protocol = _protocolNumber;
-    if (protocol == null || protocol < 6 || protocol > 9) {
+
+    if (protocol == null || protocol < 1 || protocol > 9) {
       Log.w(LogTag.diagnostics, () => 'DTC read refused, protocol: $protocol');
       throw UnsupportedError('Unsupported OBD protocol: $protocol');
     }
@@ -41,13 +42,19 @@ class DiagnosticsService {
     Log.i(LogTag.diagnostics, () => 'DTC read requested, protocol: $protocol');
 
     try {
-      final codes = await _readCanCodes();
+      final List<String> codes;
+      if (protocol >= 6) {
+        codes = await _readCanCodes();
+      } else {
+        codes = await _readLegacyCodes();
+      }
       Log.i(
         LogTag.diagnostics,
         () => codes.isEmpty
             ? 'DTC read: no codes'
             : 'DTC read: ${codes.length} - ${codes.join(', ')}',
       );
+
       return codes;
     } catch (error) {
       Log.e(LogTag.diagnostics, () => 'DTC read failed: $error');
@@ -73,5 +80,22 @@ class DiagnosticsService {
     final bytes = parts.map((part) => int.parse(part, radix: 16)).toList();
 
     return decodeCanDtcResponse(bytes);
+  }
+
+  Future<List<String>> _readLegacyCodes() async {
+    final response = await _elmClient.execute('03');
+
+    if (response.type != ElmResponseType.data) {
+      throw FormatException(
+        'Expected OBD data lines, got ${response.type.name}',
+      );
+    }
+
+    final lines = response.lines.map((line) {
+      final parts = line.split(RegExp(r'\s+'));
+      return parts.map((part) => int.parse(part, radix: 16)).toList();
+    }).toList();
+
+    return decodeLegacyDtcResponse(lines);
   }
 }
