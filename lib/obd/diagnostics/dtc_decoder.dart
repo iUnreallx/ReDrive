@@ -15,12 +15,43 @@ List<String> decodeCanDtcResponse(List<int> bytes) {
   }
 
   final codes = <String>[];
+  final int parts = 2;
   for (int codeIndex = 0; codeIndex < codeCount; codeIndex++) {
-    final int parts = 2;
     int byteA = bytes[parts * (codeIndex + 1)];
     int byteB = bytes[parts * (codeIndex + 1) + 1];
 
     codes.add(decodeDtcPair(byteA, byteB));
+  }
+
+  return codes;
+}
+
+List<String> decodeLegacyDtcResponse(List<List<int>> lines) {
+  if (lines.isEmpty) {
+    throw const FormatException('Empty Mode 03 response');
+  }
+
+  final codes = <String>[];
+
+  for (final bytes in lines) {
+    if (bytes.isEmpty || bytes[0] != 0x43) {
+      throw const FormatException('Invalid Mode 03 response');
+    }
+    if (bytes.length.isEven) {
+      throw const FormatException('Incomplete Mode 03 response');
+    }
+
+    final pairCount = (bytes.length - 1) ~/ 2;
+    final int parts = 2;
+    for (int codeIndex = 0; codeIndex < pairCount; codeIndex++) {
+      int byteA = bytes[parts * codeIndex + 1];
+      int byteB = bytes[parts * codeIndex + 2];
+      if (byteA == 0 && byteB == 0) continue;
+
+      final pair = decodeDtcPair(byteA, byteB);
+      if (codes.contains(pair)) continue;
+      codes.add(pair);
+    }
   }
 
   return codes;
