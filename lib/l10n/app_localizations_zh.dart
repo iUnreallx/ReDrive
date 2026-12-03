@@ -272,6 +272,89 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get connectionLost => '连接已断开，请重新连接';
+
+  @override
+  String get logTitle => '诊断日志';
+
+  @override
+  String get logSubtitle => '适配器命令、响应和错误';
+
+  @override
+  String get logRecord => '记录日志';
+
+  @override
+  String get logRecordOff => '记录已关闭，新事件不会保存';
+
+  @override
+  String get logKeepLast => '保留最近';
+
+  @override
+  String get logOpen => '打开日志';
+
+  @override
+  String get logScreenTitle => '日志';
+
+  @override
+  String get logPause => '暂停';
+
+  @override
+  String get logResume => '继续';
+
+  @override
+  String get logPaused => '已暂停';
+
+  @override
+  String get logToBottom => '回到最新';
+
+  @override
+  String logNewLines(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 条新记录',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get logOnlyProblems => '仅显示问题';
+
+  @override
+  String get logEmpty => '日志暂无内容';
+
+  @override
+  String get logCopy => '复制';
+
+  @override
+  String get logCopied => '已复制';
+
+  @override
+  String get logShare => '分享';
+
+  @override
+  String get logClear => '清除';
+
+  @override
+  String get logCleared => '已清除';
+
+  @override
+  String get settingsDiagnostics => '诊断';
+
+  @override
+  String logLinesOption(int n) {
+    final intl.NumberFormat nNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String nString = nNumberFormat.format(n);
+
+    return '$nString 行';
+  }
+
+  @override
+  String get logClearTitle => '清除日志？';
+
+  @override
+  String get logClearMessage => '所有已保存的行都将被删除。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -542,4 +625,87 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get connectionLost => '連線已中斷，請重新連線';
+
+  @override
+  String get logTitle => '診斷日誌';
+
+  @override
+  String get logSubtitle => '轉接器命令、回應和錯誤';
+
+  @override
+  String get logRecord => '記錄日誌';
+
+  @override
+  String get logRecordOff => '記錄已關閉，新事件不會儲存';
+
+  @override
+  String get logKeepLast => '保留最近';
+
+  @override
+  String get logOpen => '開啟日誌';
+
+  @override
+  String get logScreenTitle => '日誌';
+
+  @override
+  String get logPause => '暫停';
+
+  @override
+  String get logResume => '繼續';
+
+  @override
+  String get logPaused => '已暫停';
+
+  @override
+  String get logToBottom => '回到最新';
+
+  @override
+  String logNewLines(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 條新記錄',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get logOnlyProblems => '僅顯示問題';
+
+  @override
+  String get logEmpty => '日誌尚無內容';
+
+  @override
+  String get logCopy => '複製';
+
+  @override
+  String get logCopied => '已複製';
+
+  @override
+  String get logShare => '分享';
+
+  @override
+  String get logClear => '清除';
+
+  @override
+  String get logCleared => '已清除';
+
+  @override
+  String get settingsDiagnostics => '診斷';
+
+  @override
+  String logLinesOption(int n) {
+    final intl.NumberFormat nNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String nString = nNumberFormat.format(n);
+
+    return '$nString 行';
+  }
+
+  @override
+  String get logClearTitle => '清除日誌？';
+
+  @override
+  String get logClearMessage => '所有已儲存的行都將被刪除。';
 }

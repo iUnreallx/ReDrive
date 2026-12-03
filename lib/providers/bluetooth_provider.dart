@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'dart:developer' as developer;
+import 'package:redrive/core/logging/log.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_blue_classic/flutter_blue_classic.dart';
 import 'package:redrive/services/bluetooth/models/bluetooth_status.dart';
@@ -106,14 +106,14 @@ class BluetoothProvider extends ChangeNotifier {
       _isHardwareOn = state == BluetoothAdapterState.on;
 
       if (state == BluetoothAdapterState.off) {
-        developer.log("⚠️ Bluetooth ВЫКЛЮЧЕН!", name: 'reBlue');
+        Log.i(LogTag.bluetooth, () => 'Bluetooth ВЫКЛЮЧЕН!');
         _isToggleOn = false;
         disconnect();
         _stopScan();
         _discoveredDevices.clear();
         _deviceMap.clear();
       } else if (state == BluetoothAdapterState.on) {
-        developer.log("✅ Bluetooth ВКЛЮЧЕН!", name: 'reBlue');
+        Log.i(LogTag.bluetooth, () => 'Bluetooth ВКЛЮЧЕН!');
         if (_pendingScan) {
           _pendingScan = false;
           startScan();
@@ -142,7 +142,7 @@ class BluetoothProvider extends ChangeNotifier {
   Future<BluetoothScanResult> startScan() async {
     if (_isScanning) return BluetoothScanResult.started;
 
-    developer.log("Запрашиваем доступ к разрешениям", name: 'reBlue');
+    Log.i(LogTag.bluetooth, () => 'Запрашиваем доступ к разрешениям');
     final permissionStatus = await requestBluetoothPermissions();
 
     if (permissionStatus == BluetoothPermissionStatus.permanentlyDenied) {
@@ -160,7 +160,7 @@ class BluetoothProvider extends ChangeNotifier {
       try {
         _bluetooth.turnOn();
       } catch (e) {
-        developer.log("Ошибка вызова turnOn: $e", name: 'reBlue', error: e);
+        Log.e(LogTag.bluetooth, () => 'Ошибка вызова turnOn: $e');
       }
       return BluetoothScanResult.notStarted;
     }
@@ -192,17 +192,13 @@ class BluetoothProvider extends ChangeNotifier {
           }
         }
       } catch (e) {
-        developer.log(
-          "Ошибка получения bonded devices",
-          name: 'reBlue',
-          error: e,
-        );
+        Log.e(LogTag.bluetooth, () => 'Ошибка получения bonded devices: $e');
       }
 
       notifyListeners();
 
       _bluetooth.startScan();
-      developer.log("Сканирование запущено", name: 'reBlue');
+      Log.i(LogTag.bluetooth, () => 'Сканирование запущено');
 
       await _scanSubscription?.cancel();
       _scanSubscription = _bluetooth.scanResults.listen(
@@ -216,11 +212,7 @@ class BluetoothProvider extends ChangeNotifier {
           }
         },
         onError: (err) {
-          developer.log(
-            "Ошибка в стриме сканирования",
-            name: 'reBlue',
-            error: err,
-          );
+          Log.e(LogTag.bluetooth, () => 'Ошибка в стриме сканирования: $err');
           _stopScan();
         },
       );
@@ -228,12 +220,12 @@ class BluetoothProvider extends ChangeNotifier {
       _scanTimer?.cancel();
       _scanTimer = Timer(const Duration(seconds: 15), () {
         if (_isScanning) {
-          developer.log("Таймер: 15 секунд прошло, авто-стоп", name: 'reBlue');
+          Log.i(LogTag.bluetooth, () => 'Таймер: 15 секунд прошло, авто-стоп');
           _stopScan();
         }
       });
     } catch (e) {
-      developer.log("Scan error: $e", name: 'reBlue', error: e);
+      Log.e(LogTag.bluetooth, () => 'Scan error: $e');
       _isScanning = false;
       notifyListeners();
       return BluetoothScanResult.notStarted;
@@ -250,7 +242,7 @@ class BluetoothProvider extends ChangeNotifier {
     _scanSubscription = null;
     _isScanning = false;
     notifyListeners();
-    developer.log("Сканирование остановлено", name: 'reBlue');
+    Log.i(LogTag.bluetooth, () => 'Сканирование остановлено');
   }
 
   /// Основной метод подключения к OBD2
@@ -285,9 +277,9 @@ class BluetoothProvider extends ChangeNotifier {
     }
     for (int i = 1; i <= 3; i++) {
       try {
-        developer.log(
-          "Попытка подключения к ${device.name} (${device.address}) №$i",
-          name: 'reBlue',
+        Log.i(
+          LogTag.bluetooth,
+          () => 'Попытка подключения к ${device.name} (${device.address}) №$i',
         );
 
         await _bluetooth.bondDevice(physicalDevice.address);
@@ -307,9 +299,9 @@ class BluetoothProvider extends ChangeNotifier {
 
         // если id изменился, закрываем новый сокет и выходим
         if (currentId != _connectionId) {
-          developer.log(
-            "Призрак соединения убит ПОСЛЕ коннекта",
-            name: 'reBlue',
+          Log.w(
+            LogTag.bluetooth,
+            () => 'Призрак соединения убит ПОСЛЕ коннекта',
           );
           await newSocket?.finish();
           return false;
@@ -325,17 +317,16 @@ class BluetoothProvider extends ChangeNotifier {
         _discoveredDevices.removeWhere((d) => d.address == device.address);
         _discoveredDevices.insert(0, device);
 
-        developer.log("✅ УСПЕШНО подключено к ${device.name}", name: 'reBlue');
+        Log.i(LogTag.bluetooth, () => 'УСПЕШНО подключено к ${device.name}');
         if (currentId == _connectionId) {
           _isConnecting = false;
         }
         notifyListeners();
         return true;
       } catch (e) {
-        developer.log(
-          "❌ Ошибка подключения к ${device.name}: $e",
-          name: 'reBlue',
-          error: e,
+        Log.e(
+          LogTag.bluetooth,
+          () => 'Ошибка подключения к ${device.name}: $e',
         );
 
         if (currentId != _connectionId) return false;
@@ -364,11 +355,11 @@ class BluetoothProvider extends ChangeNotifier {
         _rxController.add(incoming);
       },
       onDone: () {
-        developer.log("Поток данных закрыт (onDone)", name: 'reBlue');
+        Log.i(LogTag.bluetooth, () => 'Поток данных закрыт (onDone)');
         disconnect(isIntentional: false);
       },
       onError: (e) {
-        developer.log("Ошибка в потоке данных", name: 'reBlue', error: e);
+        Log.e(LogTag.bluetooth, () => 'Ошибка в потоке данных: $e');
         disconnect(isIntentional: false);
       },
       cancelOnError: true,
@@ -376,13 +367,15 @@ class BluetoothProvider extends ChangeNotifier {
   }
 
   void sendCommand(String command) {
-    if (!_isConnected || _connection == null) return;
+    if (!_isConnected || _connection == null) {
+      Log.w(LogTag.bluetooth, () => 'Команда не отправлена, нет соединения');
+      return;
+    }
 
     try {
       _connection!.output.add(Uint8List.fromList(command.codeUnits));
-      developer.log("➡️ Отправлено: $command", name: 'reBlue');
     } catch (e) {
-      developer.log("❌ Ошибка отправки команды: $e", name: 'reBlue');
+      Log.e(LogTag.bluetooth, () => 'Ошибка отправки команды: $e');
     }
   }
 
@@ -392,9 +385,9 @@ class BluetoothProvider extends ChangeNotifier {
       await _inputSubscription?.cancel();
       await _connection?.finish();
       _connection = null;
-      developer.log("Соединение разорвано", name: 'reBlue');
+      Log.i(LogTag.bluetooth, () => 'Соединение разорвано');
     } catch (e) {
-      developer.log("Ошибка при отключении: $e", name: 'reBlue', error: e);
+      Log.e(LogTag.bluetooth, () => 'Ошибка при отключении: $e');
     }
 
     if (isIntentional) {
@@ -419,9 +412,9 @@ class BluetoothProvider extends ChangeNotifier {
     _quickDrops = isQuickDrop ? _quickDrops + 1 : 0;
 
     if (_quickDrops >= _maxQuickDrops) {
-      developer.log(
-        "Соединение умирает сразу после переподключения, сдаёмся",
-        name: 'reBlue',
+      Log.w(
+        LogTag.bluetooth,
+        () => 'Соединение умирает сразу после переподключения, сдаёмся',
       );
       await disconnect();
       return;
@@ -472,7 +465,7 @@ class BluetoothProvider extends ChangeNotifier {
         notifyListeners();
         return;
       } catch (e) {
-        developer.log("переподключение аварийное №$i", name: "reBlue");
+        Log.w(LogTag.bluetooth, () => 'переподключение аварийное №$i');
         if (currentId != _connectionId) {
           _setReconnecting(false);
           notifyListeners();
@@ -494,7 +487,7 @@ class BluetoothProvider extends ChangeNotifier {
     _setReconnecting(false);
     disconnect();
     notifyListeners();
-    developer.log("Подключение отменено пользователем", name: 'reBlue');
+    Log.i(LogTag.bluetooth, () => 'Подключение отменено пользователем');
   }
 
   /// Полное выключение БЛЮТУЗА в приложении

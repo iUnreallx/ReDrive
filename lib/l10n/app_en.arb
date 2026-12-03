@@ -288,5 +288,46 @@
   "connectionLost": "Connection lost. Please connect again",
   "@connectionLost": {
     "description": "Message after all recovery attempts failed"
-  }
+  },
+  "logTitle": "Diagnostic log",
+  "@logTitle": {
+    "description": "Settings section with the app log"
+  },
+  "logSubtitle": "Adapter commands, replies and errors",
+  "logRecord": "Record log",
+  "logRecordOff": "Recording is off, new events are not saved",
+  "logKeepLast": "Keep last",
+  "logOpen": "Open log",
+  "logScreenTitle": "Log",
+  "logPause": "Pause",
+  "logResume": "Resume",
+  "logPaused": "Paused",
+  "logToBottom": "To latest",
+  "logNewLines": "{n, plural, one{{n} new line} other{{n} new lines}}",
+  "@logNewLines": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "logOnlyProblems": "Problems only",
+  "logEmpty": "No log lines yet",
+  "logCopy": "Copy",
+  "logCopied": "Copied",
+  "logShare": "Share",
+  "logClear": "Clear",
+  "logCleared": "Cleared",
+  "settingsDiagnostics": "Diagnostics",
+  "logLinesOption": "{n} lines",
+  "@logLinesOption": {
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "logClearTitle": "Clear the log?",
+  "logClearMessage": "All saved lines will be deleted."
 }

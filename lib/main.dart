@@ -9,13 +9,20 @@ import 'package:redrive/services/wifi/connection/wifi_obd_connection.dart';
 import 'providers/obd_provider.dart';
 import 'providers/bluetooth_provider.dart';
 import 'providers/dtc_provider.dart';
+import 'providers/log_provider.dart';
 import 'core/app_themes.dart';
 import 'screens/root_screen.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  final logProvider = LogProvider();
+  await logProvider.load();
+
   runApp(
     MultiProvider(
       providers: [
+        ChangeNotifierProvider.value(value: logProvider),
         ChangeNotifierProvider(create: (_) => BluetoothProvider()),
         ChangeNotifierProvider(create: (_) => WifiObdConnection()),
 

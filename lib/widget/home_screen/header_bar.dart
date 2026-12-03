@@ -95,7 +95,7 @@ class _SettingsButton extends StatelessWidget {
         child: Material(
           color: Colors.transparent,
           child: InkWell(
-            onTap: () => showSettingsSheet(context),
+            onTap: () => SettingsScreen.open(context),
             borderRadius: BorderRadius.circular(100),
             child: Center(
               child: SvgPicture.asset(

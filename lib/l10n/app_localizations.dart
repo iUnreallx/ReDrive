@@ -586,6 +586,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Connection lost. Please connect again'**
   String get connectionLost;
+
+  /// Settings section with the app log
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnostic log'**
+  String get logTitle;
+
+  /// No description provided for @logSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Adapter commands, replies and errors'**
+  String get logSubtitle;
+
+  /// No description provided for @logRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Record log'**
+  String get logRecord;
+
+  /// No description provided for @logRecordOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording is off, new events are not saved'**
+  String get logRecordOff;
+
+  /// No description provided for @logKeepLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep last'**
+  String get logKeepLast;
+
+  /// No description provided for @logOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open log'**
+  String get logOpen;
+
+  /// No description provided for @logScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log'**
+  String get logScreenTitle;
+
+  /// No description provided for @logPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get logPause;
+
+  /// No description provided for @logResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get logResume;
+
+  /// No description provided for @logPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get logPaused;
+
+  /// No description provided for @logToBottom.
+  ///
+  /// In en, this message translates to:
+  /// **'To latest'**
+  String get logToBottom;
+
+  /// No description provided for @logNewLines.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} new line} other{{n} new lines}}'**
+  String logNewLines(int n);
+
+  /// No description provided for @logOnlyProblems.
+  ///
+  /// In en, this message translates to:
+  /// **'Problems only'**
+  String get logOnlyProblems;
+
+  /// No description provided for @logEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No log lines yet'**
+  String get logEmpty;
+
+  /// No description provided for @logCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get logCopy;
+
+  /// No description provided for @logCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get logCopied;
+
+  /// No description provided for @logShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get logShare;
+
+  /// No description provided for @logClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get logClear;
+
+  /// No description provided for @logCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Cleared'**
+  String get logCleared;
+
+  /// No description provided for @settingsDiagnostics.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnostics'**
+  String get settingsDiagnostics;
+
+  /// No description provided for @logLinesOption.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} lines'**
+  String logLinesOption(int n);
+
+  /// No description provided for @logClearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the log?'**
+  String get logClearTitle;
+
+  /// No description provided for @logClearMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'All saved lines will be deleted.'**
+  String get logClearMessage;
 }
 
 class _AppLocalizationsDelegate

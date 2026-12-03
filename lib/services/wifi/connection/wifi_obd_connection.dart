@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'dart:developer' as developer;
+import 'package:redrive/core/logging/log.dart';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -111,6 +111,7 @@ class WifiObdConnection extends ChangeNotifier implements ObdConnection {
       }
 
       _listen(socket);
+      Log.i(LogTag.wifi, () => 'Connected to $_host:$_port');
       _quickDrops = 0;
       _lastReconnectSuccessAt = null;
       _isConnecting = false;
@@ -118,11 +119,7 @@ class WifiObdConnection extends ChangeNotifier implements ObdConnection {
       notifyListeners();
       return true;
     } catch (e) {
-      developer.log(
-        'Connect to $_host:$_port failed',
-        name: 'reWifi',
-        error: e,
-      );
+      Log.e(LogTag.wifi, () => 'Connect to $_host:$_port failed: $e');
       if (currentId != _connectionId) return false;
 
       _isConnecting = false;
@@ -147,7 +144,7 @@ class WifiObdConnection extends ChangeNotifier implements ObdConnection {
       (data) => _incomingController.add(String.fromCharCodes(data)),
       onDone: () => _handleSocketLost(socket),
       onError: (Object e) {
-        developer.log('Socket error', name: 'reWifi', error: e);
+        Log.e(LogTag.wifi, () => 'Socket error: $e');
         _handleSocketLost(socket);
       },
       cancelOnError: true,
@@ -183,7 +180,7 @@ class WifiObdConnection extends ChangeNotifier implements ObdConnection {
     _quickDrops = isQuickDrop ? _quickDrops + 1 : 0;
 
     if (_quickDrops >= _maxQuickDrops) {
-      developer.log('Adapter keeps dropping, giving up', name: 'reWifi');
+      Log.w(LogTag.wifi, () => 'Adapter keeps dropping, giving up');
       await disconnect();
       return;
     }
@@ -213,7 +210,7 @@ class WifiObdConnection extends ChangeNotifier implements ObdConnection {
         notifyListeners();
         return;
       } catch (e) {
-        developer.log('Reconnect attempt $i failed', name: 'reWifi', error: e);
+        Log.e(LogTag.wifi, () => 'Reconnect attempt $i failed: $e');
         if (currentId != _connectionId) return;
       }
     }
