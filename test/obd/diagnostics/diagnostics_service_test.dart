@@ -64,9 +64,37 @@ void main() {
       await expectLater(failure, throwsFormatException);
     });
 
-    test('rejects protocol 5 before sending Mode 03', () async {
+    test('reads stored codes from several legacy lines', () async {
+      final result = serviceFor(3).readStoredCodes();
+      expect(connection.sentCommands, ['03\r']);
+
+      connection.emit('43 01 33 03 00 00 00\r43 01 71 01 33 00 00\r\r>');
+
+      expect(await result, ['P0133', 'P0300', 'P0171']);
+    });
+
+    test('returns an empty list for a legacy line of zero pairs', () async {
+      final result = serviceFor(5).readStoredCodes();
+
+      connection.emit('43 00 00 00 00 00 00\r\r>');
+
+      expect(await result, isEmpty);
+    });
+
+    test(
+      'reports a legacy read failure when the adapter returns NO DATA',
+      () async {
+        final result = serviceFor(1).readStoredCodes();
+
+        connection.emit('NO DATA\r\r>');
+
+        await expectLater(result, throwsFormatException);
+      },
+    );
+
+    test('rejects protocol 0 before sending Mode 03', () async {
       await expectLater(
-        serviceFor(5).readStoredCodes(),
+        serviceFor(0).readStoredCodes(),
         throwsA(isA<UnsupportedError>()),
       );
       expect(connection.sentCommands, isEmpty);
