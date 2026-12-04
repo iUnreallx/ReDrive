@@ -2,7 +2,7 @@ name: redrive
 description: "Open-source OBD2 dashboard app for real-time car data and diagnostics."
 homepage: https://github.com/iUnreallx/ReDrive
 
-version: 1.0.0+1
+version: 0.1.0+1
 
 environment:
   sdk: ^3.10.4
