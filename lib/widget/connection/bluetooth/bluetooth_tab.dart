@@ -34,7 +34,7 @@ class _BluetoothTabState extends State<BluetoothTab> {
 
   Future<void> _handleScan(BuildContext context) async {
     final result = await context.read<BluetoothProvider>().startScan();
-    if (!mounted) return;
+    if (!context.mounted) return;
 
     if (result == BluetoothScanResult.permanentlyDenied) {
       _showPermissionDialog(context);
