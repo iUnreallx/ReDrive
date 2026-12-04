@@ -47,6 +47,7 @@ class ObdSession {
       final supportedPidsResponse = await _executeAndExpect(
         '0100',
         ElmResponseType.data,
+        timeout: const Duration(seconds: 10),
       );
       final protocolNum = await _elmClient.execute("ATDPN");
       if (protocolNum.lines.length == 1) {
@@ -74,9 +75,10 @@ class ObdSession {
 
   Future<ElmResponse> _executeAndExpect(
     String command,
-    ElmResponseType expectedType,
-  ) async {
-    final response = await _elmClient.execute(command);
+    ElmResponseType expectedType, {
+    Duration timeout = const Duration(seconds: 2),
+  }) async {
+    final response = await _elmClient.execute(command, timeout: timeout);
 
     if (response.type != expectedType) {
       throw StateError('$command expected $expectedType, got ${response.type}');
