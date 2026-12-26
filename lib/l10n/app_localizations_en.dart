@@ -9,6 +9,16 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get crashReports => 'Send crash reports';
+
+  @override
+  String get crashReportsHint =>
+      'Send saved and future crashes, device model and OS version to Google Firebase. Disabling takes effect after restart.';
+
+  @override
+  String get crashReportsFailed => 'Could not change crash reporting';
+
+  @override
   String get dtcClearing => 'Clearing codes…';
 
   @override
