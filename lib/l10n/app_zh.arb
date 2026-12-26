@@ -1,4 +1,7 @@
 {
+  "crashReports": "发送崩溃报告",
+  "crashReportsHint": "向 Google Firebase 发送已保存和今后的崩溃报告、手机型号和 Android 版本。关闭后重启应用生效。",
+  "crashReportsFailed": "无法更改崩溃报告设置",
   "dtcClearing": "正在清除故障码…",
   "dtcClearFailed": "未确认清除结果，请重新扫描。",
   "dtcClearTitle": "清除已存储的故障码？",
