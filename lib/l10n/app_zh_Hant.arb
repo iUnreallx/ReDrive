@@ -1,4 +1,7 @@
 {
+  "crashReports": "傳送當機報告",
+  "crashReportsHint": "將已儲存及日後的當機報告、手機型號和 Android 版本傳送至 Google Firebase。關閉後重新啟動應用程式才會生效。",
+  "crashReportsFailed": "無法變更當機報告設定",
   "dtcClearing": "正在清除故障碼…",
   "dtcClearFailed": "未確認清除結果，請重新掃描。",
   "dtcClearTitle": "清除已儲存的故障碼？",
