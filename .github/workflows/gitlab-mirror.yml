@@ -7,6 +7,7 @@ on:
 jobs:
   mirror:
     runs-on: ubuntu-latest
+
     steps:
       - name: Mirror repository to GitLab
         env:
@@ -15,10 +16,12 @@ jobs:
           git clone --bare "https://github.com/${GITHUB_REPOSITORY}.git" repo.git
           cd repo.git
 
+          GITLAB_URL="https://oauth2:${GITLAB_TOKEN}@gitlab.com/redrive-group/ReDrive.git"
+
           git push --force --prune \
-            "https://oauth2:${GITLAB_TOKEN}@gitlab.com/redrive-group/ReDrive.git" \
+            "$GITLAB_URL" \
             "refs/heads/*:refs/heads/*"
 
-          git push \
-            "https://oauth2:${GITLAB_TOKEN}@gitlab.com/redrive-group/ReDrive.git" \
-            --tags
+          if [[ "$GITHUB_REF" == refs/tags/* && "$GITHUB_EVENT_NAME" == "push" && "${{ github.event.deleted }}" != "true" ]]; then
+            git push "$GITLAB_URL" "$GITHUB_REF:$GITHUB_REF"
+          fi
