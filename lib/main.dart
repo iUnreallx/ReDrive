@@ -11,10 +11,12 @@ import 'providers/bluetooth_provider.dart';
 import 'providers/dtc_provider.dart';
 import 'providers/log_provider.dart';
 import 'core/app_themes.dart';
+import 'core/crash_reporting.dart';
 import 'screens/root_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  final reporting = await CrashReporting.initialize();
 
   final logProvider = LogProvider();
   await logProvider.load();
@@ -22,6 +24,7 @@ Future<void> main() async {
   runApp(
     MultiProvider(
       providers: [
+        if (reporting != null) ChangeNotifierProvider.value(value: reporting),
         ChangeNotifierProvider.value(value: logProvider),
         ChangeNotifierProvider(create: (_) => BluetoothProvider()),
         ChangeNotifierProvider(create: (_) => WifiObdConnection()),
