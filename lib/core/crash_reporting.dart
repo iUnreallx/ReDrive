@@ -5,11 +5,14 @@ import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
 
 class CrashReporting extends ChangeNotifier {
-  CrashReporting._(this._sdk) : enabled = _sdk.isCrashlyticsCollectionEnabled;
+  CrashReporting._(this._sdk) : _enabled = _sdk.isCrashlyticsCollectionEnabled;
 
   final FirebaseCrashlytics _sdk;
-  bool enabled;
-  bool busy = false;
+  bool _enabled;
+  bool _busy = false;
+
+  bool get enabled => _enabled;
+  bool get busy => _busy;
 
   static Future<CrashReporting?> initialize() async {
     if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return null;
@@ -53,13 +56,13 @@ class CrashReporting extends ChangeNotifier {
 
   Future<void> setEnabled(bool value) async {
     if (busy) return;
-    busy = true;
+    _busy = true;
     notifyListeners();
     try {
       await _sdk.setCrashlyticsCollectionEnabled(value);
-      enabled = value;
+      _enabled = value;
     } finally {
-      busy = false;
+      _busy = false;
       notifyListeners();
     }
   }
