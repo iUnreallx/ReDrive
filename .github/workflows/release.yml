@@ -43,6 +43,16 @@ jobs:
           keyAlias=$KEY_ALIAS
           EOF
 
+      - name: Configure optional Firebase crash reporting
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            printf '%s' "$GOOGLE_SERVICES_JSON" > android/app/google-services.json
+          else
+            echo "::warning::Building without Firebase crash reporting"
+          fi
+
       - run: flutter build apk --release
 
       - run: mv build/app/outputs/flutter-apk/app-release.apk ReDrive-${{ github.ref_name }}.apk

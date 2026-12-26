@@ -1,4 +1,7 @@
 {
+  "crashReports": "Send crash reports",
+  "crashReportsHint": "Send saved and future crashes, device model and OS version to Google Firebase. Disabling takes effect after restart.",
+  "crashReportsFailed": "Could not change crash reporting",
   "dtcClearing": "Clearing codes…",
   "dtcClearFailed": "Clear request not confirmed. Rescan to check.",
   "dtcClearTitle": "Clear stored codes?",

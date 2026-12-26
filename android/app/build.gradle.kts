@@ -7,6 +7,22 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+val hasFirebaseConfig = file("google-services.json").isFile
+if (hasFirebaseConfig) {
+    apply(plugin = "com.google.gms.google-services")
+    apply(plugin = "com.google.firebase.crashlytics")
+}
+
+dependencies {
+    // StartupRecovery references the SDK even in builds without a Firebase project.
+    implementation(platform("com.google.firebase:firebase-bom:35.1.0"))
+    implementation("com.google.firebase:firebase-crashlytics")
+    if (hasFirebaseConfig) {
+        implementation("com.google.firebase:firebase-crashlytics-ndk")
+    }
+    testImplementation("junit:junit:4.13.2")
+}
+
 val keystorePropertiesFile = rootProject.file("key.properties")
 val keystoreProperties = Properties()
 if (keystorePropertiesFile.exists()) {

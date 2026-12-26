@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import 'package:redrive/core/crash_reporting.dart';
 import 'package:redrive/l10n/app_localizations.dart';
 import 'package:redrive/providers/log_provider.dart';
 import 'package:redrive/screens/log_screen.dart';
@@ -17,6 +18,7 @@ class LogSettingsSection extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final colorScheme = Theme.of(context).colorScheme;
     final log = context.watch<LogProvider>();
+    final reporting = context.watch<CrashReporting?>();
 
     return SettingsGroup(
       title: l.settingsDiagnostics,
@@ -48,6 +50,28 @@ class LogSettingsSection extends StatelessWidget {
           trailing: SettingsValue(value: shortNumber(log.maxLines)),
           onTap: () => _pickSize(context, log, l),
         ),
+        if (reporting != null)
+          SettingsRow(
+            icon: Icons.bug_report_outlined,
+            title: l.crashReports,
+            subtitle: l.crashReportsHint,
+            trailing: Switch.adaptive(
+              value: reporting.enabled,
+              onChanged: reporting.busy
+                  ? null
+                  : (value) async {
+                      try {
+                        await reporting.setEnabled(value);
+                      } catch (_) {
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text(l.crashReportsFailed)),
+                          );
+                        }
+                      }
+                    },
+            ),
+          ),
       ],
     );
   }

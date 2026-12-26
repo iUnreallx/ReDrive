@@ -101,6 +101,24 @@ abstract class AppLocalizations {
     Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
   ];
 
+  /// No description provided for @crashReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Send crash reports'**
+  String get crashReports;
+
+  /// No description provided for @crashReportsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Send saved and future crashes, device model and OS version to Google Firebase. Disabling takes effect after restart.'**
+  String get crashReportsHint;
+
+  /// No description provided for @crashReportsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not change crash reporting'**
+  String get crashReportsFailed;
+
   /// No description provided for @dtcClearing.
   ///
   /// In en, this message translates to:
