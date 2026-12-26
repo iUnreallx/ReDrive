@@ -9,6 +9,16 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
+  String get crashReports => '发送崩溃报告';
+
+  @override
+  String get crashReportsHint =>
+      '向 Google Firebase 发送已保存和今后的崩溃报告、手机型号和 Android 版本。关闭后重启应用生效。';
+
+  @override
+  String get crashReportsFailed => '无法更改崩溃报告设置';
+
+  @override
   String get dtcClearing => '正在清除故障码…';
 
   @override
@@ -360,6 +370,16 @@ class AppLocalizationsZh extends AppLocalizations {
 /// The translations for Chinese, using the Han script (`zh_Hant`).
 class AppLocalizationsZhHant extends AppLocalizationsZh {
   AppLocalizationsZhHant() : super('zh_Hant');
+
+  @override
+  String get crashReports => '傳送當機報告';
+
+  @override
+  String get crashReportsHint =>
+      '將已儲存及日後的當機報告、手機型號和 Android 版本傳送至 Google Firebase。關閉後重新啟動應用程式才會生效。';
+
+  @override
+  String get crashReportsFailed => '無法變更當機報告設定';
 
   @override
   String get dtcClearing => '正在清除故障碼…';
