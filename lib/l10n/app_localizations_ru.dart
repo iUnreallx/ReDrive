@@ -9,6 +9,17 @@ class AppLocalizationsRu extends AppLocalizations {
   AppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
+  String get crashReports => 'Отправлять отчёты о сбоях';
+
+  @override
+  String get crashReportsHint =>
+      'Отправлять в Google Firebase сохранённые и новые отчёты, модель телефона и версию Android. Отключение вступит в силу после перезапуска.';
+
+  @override
+  String get crashReportsFailed =>
+      'Не удалось изменить настройку отправки отчётов';
+
+  @override
   String get dtcClearing => 'Стираем коды…';
 
   @override
